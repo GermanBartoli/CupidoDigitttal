@@ -1,11 +1,25 @@
-# Cupido Digitttal
+<p align="center"><img src="assets/favicon.svg" alt="Cupido Digitttal" width="104" /></p>
 
-**Sitio de un estudio creativo de Córdoba: servicios, proceso, trabajos, publicaciones y contacto.**
+<h1 align="center">Cupido Digitttal</h1>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/CupidoDigitttal)
-[![Verificaciones](https://github.com/GermanBartoli/CupidoDigitttal/actions/workflows/cloudflare.yml/badge.svg)](https://github.com/GermanBartoli/CupidoDigitttal/actions/workflows/cloudflare.yml)
+<p align="center"><strong>Sitio de un estudio creativo de Córdoba: servicios, proceso, trabajos, publicaciones y contacto.</strong></p>
 
-[Abrir en Cloudflare](https://cupido-digitttal.pages.dev/) · [Abrir en GitHub Pages](https://germanbartoli.github.io/CupidoDigitttal/) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/CupidoDigitttal/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/CupidoDigitttal?label=versión&amp;style=flat-square&amp;color=a63254" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Proyecto-Estudio%20creativo-a63254?style=flat-square" alt="Proyecto · Estudio creativo" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Trabajos-a63254?style=flat-square" alt="Función · Trabajos" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Contacto-a63254?style=flat-square" alt="Función · Contacto" />
+  <a href="https://github.com/GermanBartoli/CupidoDigitttal"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+  <a href="https://github.com/GermanBartoli/CupidoDigitttal/actions/workflows/cloudflare.yml"><img src="https://github.com/GermanBartoli/CupidoDigitttal/actions/workflows/cloudflare.yml/badge.svg" alt="Verificaciones" /></a>
+</p>
+
+<p align="center">
+  <a href="https://cupido-digitttal.pages.dev/">Abrir en Cloudflare</a> ·
+  <a href="https://germanbartoli.github.io/CupidoDigitttal/">Abrir en GitHub Pages</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
 
 ![Vista del proyecto: Cupido Digitttal](docs/images/vista-actual.jpg)
 
