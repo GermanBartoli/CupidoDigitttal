@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/GermanBartoli/CupidoDigitttal/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/CupidoDigitttal?label=versi%C3%B3n&amp;style=flat-square&amp;color=a63254" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Tecnolog%C3%ADa-HTML%20%2B%20JavaScript-a63254?style=flat-square" alt="Tecnología · HTML + JavaScript" />
   <img src="https://img.shields.io/badge/Proyecto-Estudio%20creativo-a63254?style=flat-square" alt="Proyecto · Estudio creativo" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Trabajos-a63254?style=flat-square" alt="Función · Trabajos" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Contacto-a63254?style=flat-square" alt="Función · Contacto" />
