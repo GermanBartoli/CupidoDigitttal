@@ -1,19 +1,25 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 
-menuButton.addEventListener("click", () => {
-  const open = menuButton.getAttribute("aria-expanded") !== "true";
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  navigation.classList.toggle("open", open);
-});
+function mostrarMenu(abierto) {
+  menuButton.setAttribute("aria-expanded", String(abierto));
+  menuButton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  navigation.classList.toggle("open", abierto);
+}
 
+menuButton.addEventListener("click", () => mostrarMenu(!navigation.classList.contains("open")));
 navigation.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Abrir menú");
-  });
+  link.addEventListener("click", () => mostrarMenu(false));
+});
+document.addEventListener("keydown", (evento) => {
+  if (evento.key !== "Escape" || !navigation.classList.contains("open")) return;
+  mostrarMenu(false);
+  menuButton.focus();
+});
+document.addEventListener("focusin", ({ target }) => {
+  if (navigation.classList.contains("open") && !navigation.contains(target) && !menuButton.contains(target)) {
+    mostrarMenu(false);
+  }
 });
 
 if ("IntersectionObserver" in window) {
