@@ -10,3 +10,5 @@
 *.png binary
 *.yaml text eol=crlf
 *.yml text eol=crlf
+*.toml text eol=crlf
+.githooks/pre-commit text eol=lf

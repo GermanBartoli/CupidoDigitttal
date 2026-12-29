@@ -5,8 +5,14 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test",
-    "check": "node --check script.js && node --check _worker.js"
+    "test": "bun test --isolate --no-env-file --no-install ./tests/",
+    "check": "node --check script.js && node --check _worker.js",
+    "test:node": "node --test",
+    "cobertura": "bun run test --coverage",
+    "verificar": "bun run --parallel lint check cobertura",
+    "lint": "bun lint --no-script",
+    "fmt": "bun fmt --no-script --changed=HEAD \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
+    "fmt:check": "bun run fmt --check"
   },
   "packageManager": "pnpm@12.31.0"
 }

@@ -101,8 +101,7 @@ test("no confirma el envío si el proveedor lo rechaza", async (context) => {
   context.after(() => {
     globalThis.fetch = originalFetch;
   });
-  globalThis.fetch = async () =>
-    new Response(JSON.stringify({ success: false }), { status: 200 });
+  globalThis.fetch = async () => new Response(JSON.stringify({ success: false }), { status: 200 });
 
   const response = await onRequestPost({
     request: request(valid),
@@ -117,8 +116,7 @@ test("limita a dos envíos por IP durante un minuto", async (context) => {
   context.after(() => {
     globalThis.fetch = originalFetch;
   });
-  globalThis.fetch = async () =>
-    new Response(JSON.stringify({ success: "true" }), { status: 200 });
+  globalThis.fetch = async () => new Response(JSON.stringify({ success: "true" }), { status: 200 });
 
   const env = environment();
   assert.equal((await onRequestPost({ request: request(valid), env })).status, 200);
@@ -135,8 +133,68 @@ test("dos reservas simultáneas ocupan los dos lugares disponibles", async (t) =
     return Response.json({ success: "true" });
   });
   const env = environment();
-  const solicitudes = Array.from({ length: 4 }, () => onRequestPost({ request: request(valid), env }));
+  const solicitudes = Array.from({ length: 4 }, () =>
+    onRequestPost({ request: request(valid), env }),
+  );
   const respuestas = await Promise.all(solicitudes);
-  assert.deepEqual(respuestas.map(r => r.status).sort(), [200, 200, 429, 429]);
+  assert.deepEqual(respuestas.map((r) => r.status).sort(), [200, 200, 429, 429]);
   assert.equal(enviados, 2);
+});
+
+test("Rechaza datos demasiado grandes o ilegibles antes de reservar cupo", async (t) => {
+  const env = environment();
+  const red = t.mock.method(globalThis, "fetch", async () => assert.fail("No debe enviar"));
+  const enviar = (body, headers = {}) =>
+    onRequestPost({
+      env,
+      request: new Request("https://cupido.example/api/contact", { method: "POST", body, headers }),
+    });
+  assert.equal((await enviar("corto", { "Content-Length": "12001" })).status, 413);
+  const flujo = new ReadableStream({
+    start(c) {
+      c.enqueue(new Uint8Array(12001));
+      c.close();
+    },
+  });
+  const r = await onRequestPost({
+    env,
+    request: new Request("https://cupido.example/api/contact", {
+      method: "POST",
+      body: flujo,
+      duplex: "half",
+    }),
+  });
+  assert.equal(r.status, 413);
+  assert.equal((await enviar("datos sin formulario")).status, 400);
+  assert.equal(
+    (await onRequestPost({ env, request: request({ ...valid, servicio: "otro" }) })).status,
+    400,
+  );
+  assert.equal(red.mock.callCount(), 0);
+});
+test("Solo entrega el mensaje si el servicio de cupo está disponible", async (t) => {
+  const red = t.mock.method(globalThis, "fetch", async () => assert.fail("No debe enviar"));
+  for (const CUPO_CONTACTO of [
+    undefined,
+    {
+      prepare() {
+        throw Error("Fallo interno");
+      },
+    },
+  ]) {
+    const r = await onRequestPost({
+      request: request(valid),
+      env: { ...environment(), CUPO_CONTACTO },
+    });
+    assert.equal(r.status, 503);
+    assert.doesNotMatch(await r.text(), /Fallo interno/);
+  }
+  assert.equal(red.mock.callCount(), 0);
+});
+test("El Worker conserva los recursos y no admite leer el formulario por GET", async () => {
+  const { default: worker } = await import("../_worker.js");
+  const env = { ASSETS: { fetch: (req) => new Response(new URL(req.url).pathname) } };
+  const pedir = (ruta) => worker.fetch(new Request("https://cupido.example" + ruta), env);
+  assert.equal((await pedir("/api/contact")).status, 405);
+  assert.equal(await (await pedir("/styles.css")).text(), "/styles.css");
 });

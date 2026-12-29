@@ -51,6 +51,18 @@ Landing page del estudio creativo Cupido Digitttal. Sitio estático con un Worke
 - Diseño adaptable a celular, navegación accesible y metadatos para buscadores.
 - Mapa de Plaza España, Córdoba.
 
+## Pruebas y cobertura
+
+Usá [Bun 1.5.0](https://bun.com/docs/installation) para las pruebas y conservá pnpm para los paquetes.
+
+- `pnpm test` ejecuta las pruebas con Bun, aisladas por archivo. `pnpm run test:node` ejecuta los mismos casos con Node.js.
+- `pnpm run lint` exige cero errores y advertencias.
+- `pnpm run fmt:check` revisa los archivos JavaScript y TypeScript nuevos o modificados desde `HEAD`. `pnpm run fmt` aplica el formato a esos archivos completos con finales CRLF.
+- `pnpm run cobertura` exige un 100 % de líneas y funciones en los módulos medidos por Bun y genera `coverage/lcov.info`. Los archivos que no se cargan quedan fuera del cálculo.
+- `pnpm run verificar` ejecuta en paralelo el análisis, la revisión de sintaxis y las pruebas con cobertura. GitHub Actions también verifica el formato antes de publicar.
+
+En una copia nueva sin hooks previos, ejecutá `git config --local core.hooksPath .githooks` una vez. El control previo al commit comprueba el código y el formato de los archivos preparados sin modificar el índice. Si ya usás otros hooks, integrá `.githooks/pre-commit` en tu flujo.
+
 ## Desarrollo
 
 Los archivos fuente son HTML, CSS y JavaScript sin dependencias de ejecución. Para probar el sitio y el formulario localmente:
